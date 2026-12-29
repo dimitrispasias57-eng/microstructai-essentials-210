@@ -2,7 +2,7 @@
 
 ### Choosing the analysis window
 
-In Automatic EMBIO, run a recording or choose Try dense regions. Open **Choose a start frame** under the results. Move the slider or type a whole frame number and inspect the corresponding image and outlines. Choose **Apply manual start** to recalculate or **Return to automatic** to restore the original scoring. Start numbering at 1 for the first input image. Its time is zero. At least five frames including the selected one must remain usable by the background screen. Saved examples are read only.
+In Automatic EMBIO, run a recording or choose Try dense regions. To practise the alternative detector, use Try onset detection. Its synthetic contrast ramp suggests frame 6. Applying the suggestion gives eleven scores per index. Manual frame 9 gives eight. Open **Choose a start frame** under the results. Move the slider or type a whole frame number and inspect the corresponding image and outlines. Choose **Apply manual start** to recalculate or **Return to automatic** to restore the original scoring. Start numbering at 1 for the first input image. Its time is zero. At least five frames including the selected one must remain usable by the background screen. Saved examples are read only.
 
 Automatic results use the 2.9 detector and QC. If it finds no start, a separate rule can offer **Use suggested frame** for inspection. No suggestion is applied silently. The rule searches the early 40% after at least three baseline frames. It requires two joint increases in gap coverage and contrast, ten consecutive passing masks, a coverage range of at most four percentage points over the first five and limited mean illumination drift. Relative to the preceding three to five frames, both successive five-frame medians must increase by at least four percentage points for gap coverage and by at least one gray level and 30% for texture contrast. Background cleanup must be enabled.
 
@@ -88,7 +88,7 @@ The practice package includes 25 worked reports, 13 Scores examples and 135 file
 
 ## Deployment
 
-Streamlit Community Cloud uses the main branch and app.py. Use Python 3.13 and the pinned dependencies in requirements.txt. The app verifies the scientific files against VENDOR_MANIFEST.json on startup.
+Streamlit Community Cloud uses the main branch and app.py. Use Python 3.12 and the pinned dependencies in requirements.txt. The app verifies the scientific files against VENDOR_MANIFEST.json on startup.
 
 ### Brightfield and motion
 

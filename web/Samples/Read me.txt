@@ -66,3 +66,12 @@ DENSE FIELDS • ESSENTIALS 2.6
 Use Dense.mp4 with Automatic EMBIO. This synthetic 640 x 480 texture moves right 3 pixels and down 1 pixel per second. It contains no biological cells. Inspect persistent dark regions and export your own centre checks.
 Practice-grid.png is synthetic. Use only in practice. For a simulated scale of 0.5 um/px measure four squares (100 um) twice horizontally and twice vertically in different places. Never apply this grid to real recordings.
 Provisional X assumes 2,000 um across 597 pixels. It supplies a horizontal estimate only. It cannot verify the camera scale.
+
+ANALYSIS WINDOW • ESSENTIALS 2.10
+Automatic EMBIO > Try onset detection runs the 16 Onset PNG files at 1 fps.
+The synthetic texture comes from Dense.png with a controlled increase in contrast.
+Automatic scoring abstains. Inspect the suggested frame 6 at 5 s. Apply it to
+obtain 11 review values per score. Apply manual frame 9 for eight values per score.
+Return to automatic to remove the override. The example changes only contrast.
+It demonstrates how an image change can resemble aggregation without any cells.
+These frames do not calibrate a camera or verify biological onset.

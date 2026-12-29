@@ -20,6 +20,7 @@ function cameraRun(){
  <button id="submit" class="primary">Run combined analysis ${arrow}</button></form>
  <div id="status" role="status"></div></section>
  <section class="box"><span class="tag">Try it first</span><h2>Try a recording</h2>
+ <button class="sample" id="tryRise"><img class="thumb" src="Samples/Onset/Rise16.png" alt=""><span>Try onset detection<span class="small">16 synthetic frames · Compare a suggested start with a manual one</span></span>${arrow}</button>
  <button class="sample" id="tryDense"><img class="thumb" src="Samples/Dense.png" alt=""><span>Try dense regions<span class="small">10 frames · Try changing the start frame after analysis</span></span>${arrow}</button>
  ${exampleRow('NoRise')}
  <button class="sample" id="tryAuto"  ><img class="thumb" src="Samples/EMBIO.png" alt=""><span>Try the smaller recording<span class="small">12 frames · Pixel units only · Gap and motion demo</span></span>${arrow}</button>
@@ -38,13 +39,20 @@ function cameraRun(){
    $('#order').textContent=clip?'Timing comes from the video.':all.length?all.length+' frames · '+all[0].name+' → '+all.at(-1).name:'';
  };
  $('#f0').onchange=describe;
- async function execute(practice,denseDemo=false){
+ async function execute(practice,denseDemo=false,rise=false){
   const token=seq,form=$('#form'),demo=$('#tryAuto');
-  form.inert=true;demo.disabled=true;$('#tryDense').disabled=true;
+  form.inert=true;demo.disabled=true;$('#tryRise').disabled=true;$('#tryDense').disabled=true;
   try{
    const settings=practice&&!denseDemo?{calMode:'pixels'}:getCalibration(practice);
    let files=list(0);
-   if(practice){
+   if(rise){
+    files=await Promise.all(Array.from({length:16},async(_,i)=>{
+      const name='Rise'+String(i+1).padStart(2,'0')+'.png';
+      const res=await fetch('Samples/Onset/'+name);
+      if(!res.ok)throw Error('Sample unavailable. Try the Onset folder in the downloadable ZIP.');
+      return new File([await res.blob()],name,{type:'image/png'});
+    }));
+   }else if(practice){
     const res=await fetch(denseDemo?'Samples/Dense.mp4':'Samples/EMBIO.mp4');
     if(!res.ok)throw Error('Sample unavailable. Try the downloadable ZIP.');
     files=[new File([await res.blob()],denseDemo?'Dense.mp4':'EMBIO.mp4')];
@@ -64,12 +72,13 @@ function cameraRun(){
    }
    if(token!==seq)return;
    if(files.reduce((n,f)=>n+f.size,0)>33554432)throw Error('Choose a shorter recording under 32 MiB after preparation.');
-   st={m:'movie',files,cfg:{studio:true,input:clip?'video':'images',method:'embio',darkRegions:$('#target28').value==='both',cleanup:$('#cleanup').checked,crop:70,compact,practice,fps:clip?null:$('#fps').value,...settings}};
+   st={m:'movie',files,cfg:{studio:true,input:clip?'video':'images',method:'embio',darkRegions:$('#target28').value==='both',cleanup:$('#cleanup').checked,crop:70,compact,practice,fps:clip?null:rise?1:$('#fps').value,...settings}};
    await run();
   }catch(e){if(token===seq)error(e.message)}
-  finally{form.inert=false;demo.disabled=false;if($('#tryDense'))$('#tryDense').disabled=false}
+  finally{form.inert=false;demo.disabled=false;if($('#tryRise'))$('#tryRise').disabled=false;if($('#tryDense'))$('#tryDense').disabled=false}
  }
  $('#form').onsubmit=ev=>{ev.preventDefault();execute(false)};
+ $('#tryRise').onclick=()=>execute(true,false,true);
  $('#tryDense').onclick=()=>execute(true,true);
  $('#tryAuto').onclick=()=>execute(true);
 }
